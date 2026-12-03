@@ -1,5 +1,5 @@
 const bcrypt = require('bcryptjs');
-const User = require('../models/User.js');
+const User = require('../Models/User.js');
 const jwt = require('jsonwebtoken');
 
 const generateToken = (id) => {

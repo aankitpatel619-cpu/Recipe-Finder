@@ -1,6 +1,6 @@
 const express = require("express");
 const { protect } = require("../middleware/authMiddleware");
-const User = require("../models/User.js");
+const User = require("../Models/User.js");
 const asyncHandler = require("express-async-handler");
 const router = express.Router();
 
