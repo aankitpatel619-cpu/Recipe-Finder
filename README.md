@@ -108,6 +108,6 @@ You need to have the following software installed on your machine:
 
 ## Contact
 
-Your Name - [your.email@example.com](mailto:your.email@example.com)
+Your Name - [aankitpatel619@gmail.com](mailto:your.email@example.com)
 
-Project Link: [https://github.com/your-username/your-repo-name](https://github.com/your-username/your-repo-name)
+Project Link: [https://recipefinder-woad-eta.vercel.app/](https://github.com/your-username/your-repo-name)
