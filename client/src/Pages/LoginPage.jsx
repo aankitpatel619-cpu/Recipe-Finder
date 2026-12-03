@@ -3,7 +3,6 @@ import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { login as loginService } from "../Services/authService";
 import { AuthContext } from "../Context/AuthContext";
 import {
-  Alert,
   Button,
   CircularProgress,
   IconButton,
@@ -129,20 +128,32 @@ export default function LoginPage() {
           {loading ? <CircularProgress size={24} color="inherit" /> : "Login"}
         </Button>
       </AuthCard>
-      <Snackbar
+       <Snackbar
         open={open}
-        autoHideDuration={1000}
+        autoHideDuration={6000}
+        onClose={(event, reason) => {
+          if (reason === "clickaway") return;
+          setOpen(false);
+        }}
         message={error}
         anchorOrigin={{ vertical: "top", horizontal: "right" }}
-        key="top-right"
+        sx={{
+          top: { xs: 70, sm: 90 },     // moves it down
+          right: { xs: 12, sm: 24 },
+          left: "auto",                // stops it stretching across mobile
+        }}
         slotProps={{
           content: {
             sx: {
               backgroundColor: "error.main",
               color: "white",
-              width: "fit-content",
-              maxWidth: "400px",
+              width: "fit-content",    // box hugs the text
               minWidth: "unset",
+              flexGrow: 0,             // MUI stretches it on mobile without this
+              maxWidth: { xs: "80vw", sm: 400 },
+              fontSize: { xs: "0.8rem", sm: "0.9rem" },
+              py: { xs: 0.5, sm: 1 },
+              px: { xs: 1.5, sm: 2 },
             },
           },
         }}

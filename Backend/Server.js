@@ -1,3 +1,4 @@
+require('dns').setServers(['8.8.8.8', '8.8.4.4'])
 require("dotenv").config()
 const UserRoutes = require('./Routes/UserRoutes.js')
 const favoriteRoutes = require('./Routes/favoriteRoutes.js')
