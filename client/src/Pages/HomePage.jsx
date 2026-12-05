@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link as RouterLink, useSearchParams } from "react-router-dom";
-import { Box, Chip, Container, Stack, Typography } from "@mui/material";
+import { Box, Chip, Container, Pagination, Stack, Typography } from "@mui/material";
 import SearchOffIcon from "@mui/icons-material/SearchOff";
 import BoltOutlinedIcon from "@mui/icons-material/BoltOutlined";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -14,6 +14,7 @@ import { searchRecipes, filterByCategory } from "../Services/recipeService";
 import HERO_DISH from "../Assests/hero-dish.jpg";
 import { COLORS } from "../theme";
 
+const PAGE_SIZE = 8
 const SUGGESTIONS = ["Pasta", "Chicken", "Cake", "Soup", "Rice"];
 
 // Category names match the recipe API
@@ -68,6 +69,21 @@ const HomePage = () => {
       ignore = true;
     };
   }, [q, category]);
+
+  const resultRef = useRef(null);
+  const totalPages = Math.ceil(recipes.length / PAGE_SIZE);
+  const pageParam = parseInt(searchParams.get("page"),10) || 1;
+  const currentPage = Math.min(Math.max(pageParam, 1), Math.max(totalPages, 1));
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const visibleRecipes = recipes.slice(startIndex, startIndex + PAGE_SIZE);
+
+   const handlePageChange = (_event, value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === 1) next.delete("page");
+    else next.set("page", String(value));
+    setSearchParams(next);
+    resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handleSearch = (term) => setSearchParams({ q: term });
 
@@ -231,7 +247,13 @@ const HomePage = () => {
 
         {hasSearch && recipes.length > 0 && (
           <>
-            <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 3 }}>
+             <Stack
+              ref={resultRef}
+              direction="row"
+              alignItems="center"
+              spacing={1.5}
+              sx={{ mb: 3, scrollMarginTop: 90 }}
+            >
               <Typography component="h2" sx={{ fontWeight: 700, fontSize: { xs: "1.5rem", md: "1.9rem" } }}>
                 {resultsTitle}
               </Typography>
@@ -249,10 +271,30 @@ const HomePage = () => {
                 },
               }}
             >
-              {recipes.map((recipe) => (
+              {visibleRecipes.map((recipe) => (
                 <RecipeCard key={recipe.idMeal} recipe={recipe} />
               ))}
             </Box>
+
+            {totalPages > 1 && (
+              <Stack alignItems="center" spacing={1.5} sx={{ mt: { xs: 4, md: 6 } }}>
+                <Pagination
+                  count={totalPages}
+                  page={currentPage}
+                  onChange={handlePageChange}
+                  color="primary"
+                  shape="rounded"
+                  siblingCount={1}
+                  boundaryCount={1}
+                  showFirstButton
+                  showLastButton
+                  sx={{ "& .MuiPagination-ul": { justifyContent: "center" } }}
+                />
+                <Typography variant="body2" color="text.secondary">
+                  Showing {startIndex + 1}–{Math.min(startIndex + PAGE_SIZE, recipes.length)} of {recipes.length}
+                </Typography>
+              </Stack>
+            )}
           </>
         )}
 
